@@ -290,5 +290,119 @@ function showPage(id,button){
  });
 }
 </script>
+ 
+<style>
+  #login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #080e19;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .login-card h1 {
+    font-size: 23px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .login-card p {
+    color: #9ba8bb;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .login-card input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #344158;
+    background: #141e2e;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .login-card button {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #80b5a1;
+    color: #08130f;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  #login-message {
+    margin-top: 16px;
+    color: #ff9999;
+    font-size: 13px;
+  }
+</style>
+
+<div id="login-screen">
+  <div class="login-card">
+    <h1>GARMIN CONNECT</h1>
+    <p>Your personal performance dashboard</p>
+
+    <form id="login-form">
+      <input
+        id="dashboard-password"
+        type="password"
+        placeholder="Enter dashboard password"
+        autocomplete="current-password"
+        required
+      />
+      <button type="submit">UNLOCK DASHBOARD</button>
+    </form>
+
+    <div id="login-message"></div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("login-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("dashboard-password").value;
+    const message = document.getElementById("login-message");
+    const button = this.querySelector("button");
+
+    button.disabled = true;
+    button.textContent = "CHECKING...";
+
+    try {
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+
+      if (response.ok) {
+        document.getElementById("login-screen").remove();
+      } else {
+        message.textContent = "Incorrect password. Please try again.";
+      }
+    } catch (error) {
+      message.textContent = "Connection error. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "UNLOCK DASHBOARD";
+  });
+</script>
 </body>
 </html>
