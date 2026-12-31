@@ -1,1 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin | Daily Performance</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b0e;color:#f4f5f6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:24px 18px 100px;
+}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-size:13px;letter-spacing:3px;font-weight:800;color:#a5aab1}
+.date{font-size:12px;color:#818891}
+h1{font-size:29px;margin:0 0 6px;font-weight:650}
+.sub{font-size:13px;color:#858c95;margin-bottom:24px}
+.section-title{font-size:16px;font-weight:650;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#14181d;border:1px solid #242a31;border-radius:17px;
+ padding:17px;min-width:0;
+}
+.card-label{font-size:11px;letter-spacing:1.3px;color:#929aa4;text-transform:uppercase}
+.value{font-size:27px;font-weight:650;margin-top:9px}
+.unit{font-size:12px;color:#969da6;font-weight:400}
+.note{font-size:11px;color:#818a94;margin-top:7px}
+.ring-card{display:flex;align-items:center;flex-direction:column}
+.ring{
+ width:126px;height:126px;border-radius:50%;
+ display:grid;place-items:center;margin:16px 0 10px;
+ background:conic-gradient(var(--color) var(--progress),#293039 0);
+ position:relative;
+}
+.ring:before{content:"";position:absolute;inset:9px;background:#14181d;border-radius:50%}
+.ring-content{z-index:1;text-align:center}
+.ring-number{font-size:30px;font-weight:700}
+.ring-caption{font-size:10px;color:#939ba4;margin-top:2px}
+.green{--color:#b5ed56;--progress:81%}
+.blue{--color:#65b9fa;--progress:81%}
+.orange{--color:#f2a45c;--progress:65%}
+.full{grid-column:1/-1}
+.bar{height:7px;background:#293039;border-radius:10px;margin-top:13px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:10px;background:#b5ed56}
+.activity-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.activity-name{font-size:14px;font-weight:600}
+.activity-detail{font-size:11px;color:#929aa4;margin-top:4px}
+.activity-icon{width:37px;height:37px;border-radius:11px;background:#252c33;display:grid;place-items:center;font-size:18px}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;background:#11151a;
+ border-top:1px solid #252b32;display:flex;justify-content:space-around;
+ padding:12px 5px 20px;z-index:5;
+}
+.nav button{background:none;border:0;color:#737d87;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav button.active{color:#b5ed56}
+.nav-icon{font-size:19px}
+.page{display:none}
+.page.active{display:block}
+.small-heading{font-size:12px;color:#929aa4;margin-top:4px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GARMIN / PERFORMANCE</div>
+ <div class="date" id="today"></div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <h1>Good evening.</h1>
+ <div class="sub">Your daily performance overview</div>
+
+ <div class="grid">
+  <div class="card ring-card">
+   <div class="card-label">Recovery</div>
+   <div class="ring green"><div class="ring-content">
+    <div class="ring-number">--</div>
+    <div class="ring-caption">AWAITING DATA</div>
+   </div></div>
+   <div class="note">Daily readiness</div>
+  </div>
+
+  <div class="card ring-card">
+   <div class="card-label">Sleep</div>
+   <div class="ring blue"><div class="ring-content">
+    <div class="ring-number">81</div>
+    <div class="ring-caption">SCORE</div>
+   </div></div>
+   <div class="note">8h 11m sleep</div>
+  </div>
+
+  <div class="card ring-card">
+   <div class="card-label">Activity</div>
+   <div class="ring orange"><div class="ring-content">
+    <div class="ring-number">--</div>
+    <div class="ring-caption">AWAITING DATA</div>
+   </div></div>
+   <div class="note">Daily activity</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">Body Battery</div>
+   <div class="value">35<span class="unit"> / 100</span></div>
+   <div class="bar"><span style="width:35%"></span></div>
+   <div class="note">+53 charged · -51 drained</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">Resting HR</div>
+   <div class="value">58 <span class="unit">bpm</span></div>
+   <div class="note">Daily resting heart rate</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">Stress</div>
+   <div class="value">--</div>
+   <div class="note">Awaiting Garmin data</div>
+  </div>
+
+  <div class="card full">
+   <div class="card-label">Latest Activity</div>
+   <div class="activity-row">
+    <div>
+     <div class="activity-name">Strength Training</div>
+     <div class="activity-detail">45:58 · 131 bpm avg · 530 calories</div>
+    </div>
+    <div class="activity-icon">🏋️</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="recovery">
+ <h1>Recovery</h1>
+ <div class="sub">Understand how your body is responding.</div>
+ <div class="grid">
+  <div class="card full"><div class="card-label">Recovery Score</div><div class="value">--</div><div class="note">We'll calculate this when we have your data and baseline.</div></div>
+  <div class="card"><div class="card-label">Resting HR</div><div class="value">58 <span class="unit">bpm</span></div></div>
+  <div class="card"><div class="card-label">HRV</div><div class="value">--</div><div class="note">Awaiting data</div></div>
+  <div class="card"><div class="card-label">Body Battery</div><div class="value">35</div></div>
+  <div class="card"><div class="card-label">Stress</div><div class="value">--</div></div>
+ </div>
+</section>
+
+<section class="page" id="sleep">
+ <h1>Sleep</h1>
+ <div class="sub">Your overnight recovery and sleep patterns.</div>
+ <div class="grid">
+  <div class="card"><div class="card-label">Sleep Score</div><div class="value">81 <span class="unit">/ 100</span></div></div>
+  <div class="card"><div class="card-label">Duration</div><div class="value">8h 11m</div></div>
+  <div class="card full"><div class="card-label">Sleep Stages</div><div class="note">Sleep stage breakdown will appear when connected.</div></div>
+ </div>
+</section>
+
+<section class="page" id="activity">
+ <h1>Activity</h1>
+ <div class="sub">Training load, movement and workouts.</div>
+ <div class="grid">
+  <div class="card"><div class="card-label">Daily Activity</div><div class="value">--</div></div>
+  <div class="card"><div class="card-label">Calories</div><div class="value">530</div><div class="note">Sample workout calories</div></div>
+  <div class="card full"><div class="card-label">Recent Workout</div><div class="activity-row"><div><div class="activity-name">Strength Training</div><div class="activity-detail">45:58 · Average HR 131 bpm</div></div><div class="activity-icon">🏋️</div></div></div>
+ </div>
+</section>
+
+<section class="page" id="trends">
+ <h1>Trends</h1>
+ <div class="sub">The bigger picture, over time.</div>
+ <div class="grid">
+  <div class="card"><div class="card-label">7-Day HRV</div><div class="value">--</div></div>
+  <div class="card"><div class="card-label">7-Day Sleep</div><div class="value">--</div></div>
+  <div class="card full"><div class="card-label">Your Progress</div><div class="note">Weekly and monthly trends will populate once Garmin data is connected.</div></div>
+ </div>
+</section>
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)"><span class="nav-icon">◉</span>Home</button>
+ <button onclick="showPage('recovery',this)"><span class="nav-icon">♡</span>Recovery</button>
+ <button onclick="showPage('sleep',this)"><span class="nav-icon">☾</span>Sleep</button>
+ <button onclick="showPage('activity',this)"><span class="nav-icon">↗</span>Activity</button>
+ <button onclick="showPage('trends',this)"><span class="nav-icon">▥</span>Trends</button>
+</nav>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+document.getElementById('today').textContent =
+ new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+</script>
+</body>
+</html>
 
